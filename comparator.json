@@ -1,0 +1,36 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "D05Companion.theorem_2_1",
+    "D05Companion.middle_nonreal_count",
+    "D05Companion.left_sturm_table",
+    "D05Companion.middle_sturm_table",
+    "D05Companion.right_sturm_table",
+    "D05Companion.imaginary_shift_cosine",
+    "D05Companion.arbitrary_shift_quartic",
+    "D05Companion.initial_zero_list"
+  ],
+  "definition_names": [
+    "D05Sturm.quarticPair",
+    "D05Sturm.F",
+    "D05Sturm.A",
+    "D05Sturm.AllRealZeros",
+    "D05Sturm.omegaSet",
+    "D05Sturm.fPoly",
+    "D05Sturm.asReal",
+    "D05Sturm.quartic",
+    "D05Sturm.qLeft",
+    "D05Sturm.qMiddle",
+    "D05Sturm.qRight",
+    "D05Sturm.shiftedPoly",
+    "D05Sturm.cosineWeight",
+    "D05Sturm.cosineDerivativeEval",
+    "D05Sturm.SturmEndpointRow"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

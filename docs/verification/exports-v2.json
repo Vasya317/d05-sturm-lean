@@ -1,0 +1,41 @@
+{
+  "schema": "d05-fixed-comparator-exports-v2",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "bundle": {
+    "name": "d05-comparator-export-v2.zip",
+    "bytes": 63157539,
+    "sha256": "cafc84cbb7fe7c45b5e24a05bf5f601a95d0c5430467146c6c2f76dc1bbc7ed8"
+  },
+  "inputs_sha256": {
+    "Challenge.lean": "abb736f6c29001c7d3881bf03d9b56684c4687e7156a98f7232e9676d9f92f94",
+    "Solution.lean": "541826d598d892da4f65ca182fe0a91a4131eaae2820bba6688a3c10a17e864b",
+    "comparator.json": "5ba7a9b76faa60ea43ad618e414789c0f041b352f42f2a8fdf7b823a29bb0196"
+  },
+  "exports": [
+    {
+      "name": "challenge.ndjson",
+      "bytes": 55531101,
+      "sha256": "65ad32abee04fc4f847afdc6a9dbe4ac8233fb882de73a218573fc9b76cc0125"
+    },
+    {
+      "name": "solution.ndjson",
+      "bytes": 329644095,
+      "sha256": "93dc3bc9c0d3ee4671e0fff2be6c1b1dc5e58d3317ae54c6e6f6396417ae4960"
+    }
+  ],
+  "local_verification": {
+    "statement_comparison_exit_code": 0,
+    "statements": 8,
+    "exact_definition_records": 15,
+    "axioms": ["propext", "Classical.choice", "Quot.sound"],
+    "kernel_exit_codes": {
+      "leanchecker": 0,
+      "leanchecker-paranoid": 0,
+      "lean4lean": 0,
+      "nanoda_bin": 0,
+      "con-ron": 0,
+      "con-leche": 0
+    }
+  },
+  "boundary": "Local checked inputs, comparison and six kernel replays. No hosted sandbox verdict yet."
+}

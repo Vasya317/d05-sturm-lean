@@ -1,0 +1,97 @@
+name: Lean proof checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and apply the public theorems
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      LEAN_NUM_THREADS: "4"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          auto-config: "false"
+          build: "false"
+          use-mathlib-cache: "true"
+      - run: lake build D05Sturm
+      - run: lake env lean -DwarningAsError=true examples/Consumer.lean
+      - run: python -m unittest discover -s tests -v
+
+  git-consumer:
+    if: github.event_name == 'workflow_dispatch' && github.ref_type == 'tag'
+    name: Apply the public library from a separate Lake checkout
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: "4"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          auto-config: "false"
+          build: "false"
+          use-mathlib-cache: "false"
+      - run: python tools/check_git_consumer.py "$RUNNER_TEMP/consumer" --revision "$(git rev-parse HEAD)" --cache
+
+  comparator:
+    if: github.event_name == 'workflow_dispatch' && github.ref_type == 'tag'
+    name: Compare eight tagged statements and replay the fixed exports
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    env:
+      LEAN_NUM_THREADS: "4"
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          auto-config: "false"
+          build: "false"
+          use-mathlib-cache: "false"
+      - name: Install and verify the sandbox
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap
+          bwrap --unshare-all --ro-bind / / /usr/bin/true
+      - name: Download exports from this exact tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          D05_RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          gh release download "$D05_RELEASE_TAG" --repo "$GITHUB_REPOSITORY" \
+            --pattern d05-comparator-export-v2.zip --dir "$RUNNER_TEMP"
+      - name: Verify the exact bytes and run sandboxed Comparator
+        run: |
+          set -o pipefail
+          python tools/replay_bundle.py "$RUNNER_TEMP/d05-comparator-export-v2.zip" \
+            2>&1 | tee "$RUNNER_TEMP/comparator.log"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: ${{ !cancelled() }}
+        with:
+          name: d05-comparator-evidence
+          path: |
+            docs/verification/exports-v2.json
+            ${{ runner.temp }}/comparator.log

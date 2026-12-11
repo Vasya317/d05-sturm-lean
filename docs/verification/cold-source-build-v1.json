@@ -1,0 +1,45 @@
+{
+  "schema": "d05-windows-cold-source-build-v1",
+  "toolchain": "leanprover/lean4:v4.36.0",
+  "platform": "Windows x86-64",
+  "toolchain_archive_sha256": "5af5f955df6cfe37082d71c56c7d47fe620faa9f59e14b917b43976c08dc676b",
+  "dependency_archive_sha256": "e682aadeac3ec05a9f7099240eb75cc431d7fe816dd04f693eeca589f7773885",
+  "exact_git_dependencies": 10,
+  "build_command": "lake --no-cache build D05Sturm +Challenge +Solution",
+  "build_exit_code": 0,
+  "lake_jobs": 6161,
+  "build_elapsed_seconds": 1338.2594059,
+  "consumer_example": "PASS with the clean Lake build",
+  "graph": {
+    "declarations": 49596,
+    "dependencies": 1133385,
+    "sha256": "2d33977d53150d640d8dbe9237fccb412db4e5dc725a5bd68c5d32a06d5bbe94",
+    "matches_retained_graph_byte_for_byte": true
+  },
+  "exports_regenerated_byte_for_byte": {
+    "challenge.ndjson": "65ad32abee04fc4f847afdc6a9dbe4ac8233fb882de73a218573fc9b76cc0125",
+    "solution.ndjson": "93dc3bc9c0d3ee4671e0fff2be6c1b1dc5e58d3317ae54c6e6f6396417ae4960"
+  },
+  "work_tree_bytes_after_build_and_graph": 8077910879,
+  "build_inputs_sha256": {
+    "lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "lake-manifest.json": "86e864b7ddcacee9039fb539c6fa5037b57a96c56523cea8dfdf1175fdd77f5d",
+    "lakefile.toml": "eb82431ab524b327d16a682fe4be16b6d275981cc4cfb6d8d5590cad555d3291",
+    "D05Sturm.lean": "2a6ca0f5f98a3bc0c80c00b8960843fe60b2e831e56e79243c089922b88abfe8",
+    "Challenge.lean": "abb736f6c29001c7d3881bf03d9b56684c4687e7156a98f7232e9676d9f92f94",
+    "Solution.lean": "541826d598d892da4f65ca182fe0a91a4131eaae2820bba6688a3c10a17e864b",
+    "D05Sturm/Basic.lean": "a883b526c2e5e5bf0e7793cc2cc943848187675e7bb3ccfdabcb15d3a6ac5959",
+    "D05Sturm/GeneralShift.lean": "62164031438f090a9852ea92b91467ec4a56e7afdb0eff542256159731ede4e7",
+    "D05Sturm/Main.lean": "aa62968de75c84cebd9a74349574bddc690401b4735c0a8cd5e483facfe005f9",
+    "D05Sturm/Membership.lean": "37ee8525227bfae5604e4c4225ac919836c39cd85dba9871cfab2b61f815ccbe",
+    "D05Sturm/RealPolynomial.lean": "942b913ebdc834c26455c0f172b0f76c863faf45f92a8cd00e935d8d606008f7",
+    "D05Sturm/RootCounts.lean": "fcf3c2accb683d0dde4526c718c7c458f39317abddcca58e45f8511412499d4f",
+    "D05Sturm/ShiftedRoots.lean": "4b90c03d1242bb288b1501e799e62f56be1545f160551e8e3b6639551fdde489",
+    "D05Sturm/ShiftOperator.lean": "cb76917288d1d37ea35e67961b421e2c97c558d5924562c80aec28d993c8ea4e",
+    "D05Sturm/Specializations.lean": "311d09b9f5bbba20d00f13b63601dfcc9ba70c004aab92a7e3fb5cee2c6278e2",
+    "D05Sturm/StripTail.lean": "6cba1f36b931ef432c4761ccdfa9f45a47a5dc1c8042073941ea76d9ea02a704",
+    "D05Sturm/SturmCertificate.lean": "d12301b4e11907648220b447f646f2b51a54d4afcd4a4d3cf70d2a4bb8d9a1d1",
+    "D05Sturm/SturmEndpoints.lean": "36db9c6d68f331b861f987d1ea8a2cd09e349ab6052efdcfcfcba83b926b69d2"
+  },
+  "scope": "Fresh Windows checkout from the exact toolchain archive and Git objects. Lake build cache disabled, Git file-only, HTTP proxies blocked; not a claim of OS network isolation. The byte count is the final work tree, not peak disk. No hosted Comparator or Git consumer is implied."
+}
